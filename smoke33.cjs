@@ -1,0 +1,16 @@
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+const {spawnSync}=require('node:child_process');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'radar33-'));
+const args=['--require',path.resolve('mock33.cjs'),path.resolve('worker33.cjs')];
+const run=()=>{const out=spawnSync(process.execPath,args,{env:{...process.env,RADAR_DIR:dir},encoding:'utf8',timeout:12000});
+ assert.equal(out.status,0,out.stderr+' '+out.stdout);
+ return JSON.parse(fs.readFileSync(path.join(dir,'state.json'),'utf8'))};
+const a=run();
+assert.equal(a.books[0].trades.length,4,JSON.stringify(a.errors));
+assert.equal(a.books[0].trades[3].reason,'TP');
+const b=run();
+assert.equal(a.started,b.started);
+assert.equal(b.books[0].trades.length,4);
+assert(b.ticks>a.ticks);
+assert(fs.readFileSync(path.join(dir,'replay.csv'),'utf8').includes('TP'));
+console.log('Simulated feed, entry, monitor, exit, CSV and restart OK');

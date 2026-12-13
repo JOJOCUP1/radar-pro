@@ -1,0 +1,548 @@
+<!doctype html><html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vaski • Radar PRO 3.3 • 24h</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e17;color:#edf2fa;font:14px/1.6 system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:28px 4%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}strong{letter-spacing:3px}i,.up{color:#60e5bc;font-style:normal}.down{color:#ffac91}small,p,label,th,summary{color:#a7b6ce}h1{font-size:clamp(28px,5vw,46px);margin:26px 0 0;letter-spacing:-1px}h3{margin:0}button,input{padding:9px 13px;border:1px solid #39465f;background:#18253a;color:white;border-radius:9px;font:inherit}button{cursor:pointer}button:hover{border-color:#60e5bc}button:disabled{opacity:.5;cursor:default}#go{background:#60e5bc;color:#09221b;font-weight:bold}input{max-width:100%;width:340px}input[type=checkbox]{width:auto;accent-color:#60e5bc}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}article,section{background:#101b2a;border:1px solid #233249;border-radius:15px;padding:17px;overflow:auto}article b{display:block;font:600 24px/1.7 monospace}section{margin:14px 0}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:10px 8px;text-align:right;border-bottom:1px solid #263648}td:first-child,th:first-child{text-align:left}td button{font-size:12px;padding:6px 9px}a{color:#98ccff}p{margin:8px 0;overflow-wrap:anywhere}summary{cursor:pointer}#details{border-left:3px solid #60e5bc}#err{color:#ffbb98}
+#stress td:first-child,#stress td:nth-child(2){text-align:left}#stress td:first-child{position:sticky;left:0;background:#101b2a}#stress tr:hover{background:#192d3d}#activate{background:#123d38;color:#8effd7}#cards33 article{padding:10px}#cards33 b{font-size:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{display:none}</style><main><header><strong><i>◈</i> VASKI / RADAR PRO 3.3</strong><small>SOLANA　•　JUPITER　•　PAPER ONLY</small></header>
+<h1>სტრატეგიების <i>შედარება</i></h1>
+<section><div class="row"><h3 id="mode33">მიმდინარე ტესტის ანალიზი</h3><button id="activate">3.3 • ახალი სიმულაცია</button></div>
+<p id="note33"></p><div class="grid" id="cards33"></div>
+<p id="quality"></p><button id="report33">ანალიზი CSV</button> <button id="backup33">ისტორია JSON</button>
+<p>დახურული გარიგებები • დამატებითი ხარჯის სამი სცენარი თითო $10-ზე. საუკეთესო ტოკენის გამოკლება მოიცავს იმავე ტოკენის ყველა გარიგებას. შედეგი დოლარშია.</p>
+<table><thead><tr><th>სტრატეგია</th><th>რეჟიმი</th><th>დახურული</th><th>ტოკენი</th><th>საშუალო $</th><th>−$0.02</th><th>−$0.05</th><th>−$0.10</th><th>საუკეთესო ტოკენის გარეშე¹</th><th>კონტროლთან Δ / გარიგება¹</th><th>დაგვიანება²</th></tr></thead><tbody id="stress"></tbody></table>
+<small>¹ $0.05 დამატებითი ხარჯით. ² timeout-ის საშუალო გადაცილება წამებში. სცენარები ვარაუდებია. კონტროლთან სხვაობა სხვადასხვა ტოკენებსაც ადარებს.</small>
+<details open><summary>D • იგივე შესვლა, TP 15%, 5 წუთი, SL −10%-ით და მის გარეშე</summary><p id="paired"></p></details>
+<details><summary>ხარისხი და გამოტოვებული სიგნალები</summary><pre id="rejected"></pre></details></section><i id="clock"></i><p id="diag"></p><p>Solana-ს უახლესი პროფილები • პორტფელები USDC-ში • რეალური ფული არ გამოიყენება</p><section><h3>წყაროები · უნიკალური მისამართები</h3><p id="coverage">მიმდინარეობს შეგროვება…</p><p id="feeds"></p><small>Pump.fun-ის მიგრაცია დასტურდება Jupiter-ის launchpad და graduatedAt ველებით. ჯგუფები იკვეთება. 100 არის ფასების სამიზნე, არა გარიგებების მინიმუმი.</small></section>
+<section><h3>გაყიდვის შემოწმება</h3><div class="grid" id="health"></div>
+<small>−100% ითვლება პოზიციების მიხედვით. API შემთხვევა ითვლება ერთხელ საერთო მოთხოვნაზე, ცდების რაოდენობის მიუხედავად. უცნობი ფასი ნაჩვენებია ტირეთი.</small>
+<details><summary>გაყიდვების ჟურნალი</summary><pre id="audit32"></pre></details></section>
+<section><h3>საწყისი ხარჯი და SL</h3><p id="costs"></p><i id="sl"></i><p>A • +20% / −10% / 3 წთ　 B • +30% / −15% / 10 წთ　 C • +50% / −25% / 30 წთ　 D • +15% / SL და trailing გარეშე / 5 წთ</p><small>საერთო საშუალო ერთსა და იმავე შესვლას ერთხელ ითვლის. ხარჯი = 100 × (1 − პირველი უკუგაცვლის USDC / 10). დადებითი ხარჯი ნიშნავს დანაკარგს. უპასუხო უკუგაცვლა ხარჯის საშუალოში არ შედის, ფასის მიღებამდე შეფასება შეჩერებულია. SL გადაცილება = ფაქტობრივი დანაკარგი % − SL ზღვარი, პროცენტულ პუნქტებში. გაუყიდავი ცალკე ითვლება.</small></section>
+
+<section><div class="row"><button id="pause">ტესტის შეჩერება</button><button id="summary">შეჯამება CSV</button><button id="log">გარიგებები CSV</button><button id="shares">თანხვედრები CSV</button><button id="errors">შეცდომები CSV</button></div><p id="phase">იტვირთება…</p><p id="warning" class="down"></p><small id="issues"></small>
+<table><thead><tr><th>რეჟიმი</th><th>სტრატეგია</th><th>ღია</th><th>დახურული</th><th>TP / SL / trailing / timeout / −100%</th><th>პორტფელი</th><th>კონტროლზე მეტი ($)</th><th>დახურული P/L</th><th>მედიანა</th><th>საუკეთესოს გარეშე</th><th>ხარჯი</th><th>SL</th><th>SL +პპ</th><th>−100%</th><th>API შეცდომა</th><th>მოგებული</th><th>ვარდნა</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="overlap"></p><details><summary>საერთო მისამართები</summary><pre id="shared"></pre></details><p>პორტფელი იყენებს ბოლო გასაყიდ შეფასებას. 3 წუთზე ძველი ან ჯერ მიუღებელი ფასი ნიშნავს უცნობ ჯამს. მედიანა და საუკეთესო გარიგების გამოკლება მხოლოდ დახურულ პოზიციებს ეხება. $1 ნიშნავს 1 USDC-ს.</p></section>
+<section><h3>ბოლო 40 პოზიცია</h3><p>JUP არის Jupiter-ის მიერ მოწოდებული გავლენა. DEX სხვაობა = 100 × (Jupiter-ის ერთეულის ფასი / DEX Screener-ის ფასი − 1). ყიდვისას დადებითი სხვაობა უფრო ძვირ შესვლას ნიშნავს, გაყიდვისას უარყოფითი — ნაკლებ შემოსავალს. ეს რიცხვები არ იკრიბება. DEX-ის ფასი შეიძლება დაგვიანებული იყოს ან სხვა მარშრუტს ასახავდეს.</p><table><thead><tr><th>რეჟიმი</th><th>სტრატეგია</th><th>ტოკენი</th><th>ყიდვა JUP</th><th>ყიდვა DEX სხვ.</th><th>გაყიდვა JUP</th><th>გაყიდვა DEX სხვ.</th><th>საწყისი ხარჯი</th><th>SL +პპ</th><th>გასვლა</th><th>P/L</th><th>მიზეზი</th></tr></thead><tbody id="recent"></tbody></table></section>
+<details open><summary>წესები • მხოლოდ ვირტუალური ვაჭრობა</summary><p>ცალ-ცალკე 1,000 USDC. 10 USDC თითო შესვლაზე. Jupiter ExactIn • 6 წმ დაყოვნება • 5–10 წამის გარეთ შესვლა უქმდება. ერთდროული იდენტური განაცხადები ერთ ფასს იყენებს. შესვლა უქმდება თუ პასუხი არ მოვიდა. გაყიდვისას ვცდით სულ 3-ჯერ, 5–10 წმ შუალედით. −100% მხოლოდ სამი დადასტურებული უმარშრუტო პასუხის ან 15%-ზე მეტი აბსოლუტური გავლენისას. API შეცდომისას პოზიცია ღია რჩება და შემდეგ ციკლში მოწმდება. ერთი შესვლა ნაწილდება ოთხ დამოუკიდებელ ვირტუალურ პორტფელზე. გასვლა პირველ შესაბამის შემოწმებაზე. თითო სტრატეგიის ოთხი ვარიანტი მხოლოდ მაშინ შედის, თუ ოთხივეს აქვს ადგილი. რეალური შესრულება და ქსელის ხარჯები გამორიცხულია.</p>
+<p>Control • $5k+ ლიკვიდობა, 5 წთ–72 საათის პული, დადებითი საათობრივი ბრუნვა, ბოლო 5 წუთში ორივე მხარეს 3+ ოპერაცია და 80%-ზე ნაკლები რყევა. სხვა სტრატეგიებზე ხარჯი ≤3%, top-10 ≤50% (გამორიცხულია იდენტიფიცირებული პულები და ბირჟები), პაუზა 30 წთ. Momentum+ • 5წ +5…25%, 1სთ დადებითი, ყიდვა ≥1.3×. Dip+ • 2–24სთ, 1სთ −40…−15%, 5წ ±3%, ≥$20k. ორივეზე ლიკვიდობა არ მცირდება. Buy Pressure+ • ≥30 ოპერაცია, ≥2×, +3…30%, ≥15 უნიკალური მყიდველი თუ ხელმისაწვდომია († გამოტოვებული). Graduation • pump.fun 10–60წ, ≥$15k, უფლებები გამორთული. Holder Growth • 15წ, ≥50 საწყისი, +20%, top-10 მცირდება. Safe Filter+ • უფლებები გამორთული, LP 100%, top-10 &lt;30%, ≥$20k, 1სთ დადებითი, ≥100 მფლობელი. Momentum+, Buy Pressure+, Holder Growth • A/B/C-ზე +10%-დან 15% ვარდნა პიკიდან.</p></details>
+<section><div class="row"><button id="go">განახლება</button><label><input id="auto" type="checkbox" checked> ყოველ 30 წამში, თუ წინა ციკლი დასრულდა</label><label><input type="checkbox" id="filter"> ლიკვიდობა ≥ $20,000</label></div>
+<p role="status" id="status">დაკავშირება…</p><p id="err"></p>
+<div class="row"><input id="mint" placeholder="Solana mint მისამართი" aria-label="Solana mint" maxlength="44"><button id="add">მისამართით დამატება</button></div></section><section id="details"><h3>ტოკენის შემოწმება</h3><p id="audit">აირჩიე „კვლევა“. ნახავ უმსხვილესი ანგარიშების წილს, ტოკენის გამოშვებისა და გაყინვის უფლებებს, სოციალური ბმულების რაოდენობას და შესაძლო რისკებს.</p></section>
+<section><h3>ბაზარი</h3><p>დალაგებულია ლიკვიდობით. 5 წთ სვეტში ჩანს ყიდვების და გაყიდვების რაოდენობა.</p>
+<table><thead><tr><th>ტოკენი / პული</th><th>ასაკი</th><th>ფასი</th><th>ლიკვიდობა</th><th>ბრუნვა 1სთ</th><th>ცვლილება 5წთ</th><th>5 წთ ↑/↓</th><th>ნიშნები</th><th>სიმულაცია</th></tr></thead><tbody id="list"></tbody></table></section>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),dex='https://api.dexscreener.com/',valid=x=>/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(x),key='vaski.sol.pins.3';
+const fmt=x=>Number.isFinite(x)?'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—',price=x=>x>0?'$'+Number(x).toPrecision(5):'—';
+let s={cash:1000,held:{},trades:[],pins:[],profit:0},data=[],last=0,busy=false,check=0,previous={};
+try{const old=JSON.parse(localStorage.getItem(key));if(old&&old.held&&old.trades)s=old}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('err').textContent='ბრაუზერმა შენახვა დაბლოკა. გამოიყენე CSV.'}}
+async function json(url,opts={}){const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(11000),...opts});if(url.startsWith(JUP))throttle(r);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+function normalize(p){
+const a=p.baseToken.address,L=p.liquidity?.usd,V=p.volume?.h1,c=p.priceChange?.m5,t=p.txns?.m5,h=p.pairCreatedAt?(Date.now()-p.pairCreatedAt)/36e5:null,flags=[];
+if(!L||L<20000)flags.push('დაბალი ან უცნობი ლიკვიდობა');if(h!=null&&h<1)flags.push('ახალი პული');if(Math.abs(c)>=20)flags.push('მკვეთრი მოძრაობა');if(t?.buys>0&&t?.sells===0)flags.push('გაყიდვები არ ჩანს');if(L&&V/L>5)flags.push('მაღალი ბრუნვა');
+if(previous[a]?.pair===p.pairAddress&&L>0&&L<previous[a].L*.7)flags.push('ლიკვიდობა დაეცა >30%');
+return {hourChange:p.priceChange?.h1,prevL:previous[a]?.pair===p.pairAddress?previous[a].L:null,uniqueBuyers:p.txns?.m5?.uniqueBuyers??null,origin:[...(origins.get(a)||[])].join(" / "),a,pair:p.pairAddress,name:String(p.baseToken.symbol||'?').slice(0,20),dex:p.dexId,px:Number(p.priceUsd),L,V,c,h,buys:t?.buys,sells:t?.sells,flags,social:p.info?.socials?.length||0}}
+async function refresh(){if(observe||!ready)return;
+ if(busy||working)return;busy=true;$('go').disabled=$('add').disabled=true;$('status').textContent='ფასების განახლება…';$('err').textContent='';
+ try{
+ let profiles=[];try{profiles=await json(dex+'token-profiles/latest/v1')}catch(e){$('err').textContent='პროფილები მიუწვდომელია '+e.message}
+ await discover();
+ const d=profiles.filter(p=>p.chainId==='solana'&&valid(p.tokenAddress)).map(p=>p.tokenAddress);
+ const poolIds=[...new Set([...watch(),...s.pins,...d,...origins.keys()].filter(a=>valid(a)&&a!==USD))].slice(0,420);
+ const missing=poolIds.filter(a=>!catalog.has(a)&&!(lab.missing?.[a]>Date.now()));
+ lab.missing=Object.fromEntries(Object.entries(lab.missing||{}).filter(([a,t])=>t>Date.now()));
+ for(let i=0;i<missing.length;i+=50){
+ const chunk=missing.slice(i,i+50);
+ try{await slot();const tokens=await json(JUP+'tokens/v2/search?query='+chunk.join(','));
+ for(const j of tokens)catalog.set(j.id,j);
+ for(const a of chunk)if(!catalog.has(a))lab.missing[a]=Date.now()+120000
+ }catch(e){error('metadata',e.message)}}
+ const ids=poolIds.filter(a=>candidate(catalog.get(a)));
+ $('diag').textContent=poolIds.length+' მისამართი • ფასამდე გამოირიცხა '+(poolIds.length-ids.length)+' • Gecko '+[...origins.values()].filter(z=>z.has('Gecko')).length+' მისამართი';
+ const pairs=[];
+ for(let i=0;i<ids.length;i+=30){try{pairs.push(...await json(dex+'tokens/v1/solana/'+ids.slice(i,i+30).join(',')))}catch(e){error('DEX',e.message)}await sleep(220)}
+
+
+ const map=new Map();
+ for(const p of pairs){if(p.chainId!=='solana'||!ids.includes(p.baseToken?.address)||!valid(p.pairAddress)||!(Number(p.priceUsd)>0))continue;
+ const r=normalize(p);if(d.includes(r.a))r.origin="DEX "+r.origin;if(!map.has(r.a)||(map.get(r.a).L||0)<(r.L||0))map.set(r.a,r)}
+ if(!map.size)throw Error('ფასები მიუწვდომელია');
+ data=[...map.values()].sort((a,b)=>(b.L||0)-(a.L||0));last=Date.now();previous=Object.fromEntries(data.map(x=>[x.a,x]));
+ $('status').textContent=new Date().toLocaleTimeString()+' • მიღებულია '+data.length+' / '+ids.length+' ფასი. '+(s.pins[0]&&!map.has(s.pins[0])?'დამატებული ტოკენის ფასი ვერ მოიძებნა.':'');
+ const count=tag=>data.filter(r=>r.origin.includes(tag)).length;
+ $('coverage').textContent=ids.length+' მოთხოვნილი • '+data.length+' ფასით შემოწმებული • '+data.filter(eligible).length+' ფილტრგავლილი'+(data.length<100?' • 100-ზე ნაკლები':'');
+ $('feeds').textContent=['DEX','Gecko','Pump.fun','Jupiter'].map(tag=>tag+' '+count(tag)).join('  ·  ');
+ }catch(e){error("dex",e.message);last=0;$('coverage').textContent='ფასების სინჯი მიუწვდომელია';$('feeds').textContent='';$('status').textContent='განახლება ვერ მოხერხდა • '+e.message+' • ძველი ფასებით ვაჭრობა შეჩერებულია'}
+ finally{busy=false;$('go').disabled=$('add').disabled=false;render();cycle()}
+}
+function el(tag,txt){let x=document.createElement(tag);x.textContent=txt;return x}
+function btn(txt,fn,off=false){const x=el('button',txt);x.onclick=fn;x.disabled=off;return x}
+
+const fresh=()=>last>0&&Date.now()-last<95000&&!busy;
+function render(){$('list').replaceChildren();const visible=data.filter(r=>!$('filter').checked||r.L>=20000);
+ for(const r of visible){
+ let tr=$('list').insertRow(),td=tr.insertCell(),link=el('a',r.name);
+ link.href='https://dexscreener.com/solana/'+r.pair;link.target='_blank';link.rel='noopener noreferrer';
+ td.append(link,el('br',''),el('small',r.origin+' • '+r.dex+' · '+r.a.slice(0,5)+'…'+r.a.slice(-4)));
+ for(const z of [r.h==null?'—':r.h<24?r.h.toFixed(1)+'h':Math.floor(r.h/24)+'d',price(r.px),fmt(r.L),fmt(r.V),r.c==null?'—':r.c+'%',(r.buys??'—')+'/'+(r.sells??'—')])tr.insertCell().textContent=z;
+ let flags=tr.insertCell();flags.textContent=r.flags.length?'⚠ '+r.flags.length:'—';flags.title=r.flags.join(', ');flags.className='down';
+ tr.insertCell().append(btn('კვლევა',()=>audit(r)),' ',btn(lab.books[7].trades.some(t=>t.mint===r.a&&!t.exit)?'გაყიდვა':'−10 USDC',()=>manual(r),working||!fresh()))
+ }}
+async function rpc(method,params){
+ const v=await json('https://api.mainnet-beta.solana.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(!v.result?.value)throw Error('RPC');return v.result.value}
+async function audit(r){
+ const id=++check,box=$('audit'),prefix=r.name+' • '+r.a+' • სოციალური ბმულები '+r.social+' • '+(r.flags.join(' • ')||'საბაზრო ფილტრებით ნიშნები არ ჩანს')+' • ';
+ box.textContent=prefix+'მოწმდება…';$('details').scrollIntoView({block:'nearest'});
+ let pct=null,auth='',source='',risks=[];
+ try{
+ const report=await json('https://api.rugcheck.xyz/v1/tokens/'+r.a+'/report');
+ if(report.mint&&report.mint!==r.a)throw Error();
+ const top=report.topHolders?.slice(0,10);
+ if(top?.length&&top.every(t=>Number.isFinite(t.pct))){pct=top.reduce((a,t)=>a+t.pct,0);source='RugCheck'}
+ if(report.token&&'mintAuthority' in report.token&&'freezeAuthority' in report.token)auth=authority(report.token);
+ risks=(report.risks||[]).slice(0,5).map(x=>String(x.name).slice(0,70))
+ }catch{}
+ if(!auth||pct==null)try{
+ const mint=(await rpc('getAccountInfo',[r.a,{encoding:'jsonParsed'}])).data.parsed.info;auth=authority(mint);
+ if(pct==null&&Number(mint.supply)>0){const t=await rpc('getTokenLargestAccounts',[r.a]);if(t.length){pct=100*t.slice(0,10).reduce((a,b)=>a+Number(b.amount),0)/Number(mint.supply);source='Solana RPC'}}
+ }catch{}
+ if(check!==id)return;
+ box.textContent=prefix+(pct!=null&&pct>=0&&pct<=100.01?'უმსხვილესი 10-მდე ანგარიში '+pct.toFixed(2)+'% ('+source+')':'კონცენტრაცია უცნობია')+' • '+(auth||'უფლებები უცნობია')+(risks.length?' • RugCheck: '+risks.join(', '):'')+' ';
+ let link=el('a','Solscan ↗');link.href='https://solscan.io/token/'+r.a;link.target='_blank';link.rel='noopener noreferrer';box.append(link)
+}
+function authority(m){return 'გამოშვების უფლება '+(m.mintAuthority===null?'გაუქმებულია':m.mintAuthority?'აქტიურია':'უცნობია')+' • გაყინვის უფლება '+(m.freezeAuthority===null?'გაუქმებულია':m.freezeAuthority?'აქტიურია':'უცნობია')}
+$('go').onclick=refresh;$('filter').onchange=render;
+$('add').onclick=()=>{let a=$('mint').value.trim();if(!valid(a)){$('err').textContent='შეიყვანე Solana mint მისამართი';return}
+ s.pins=[a,...s.pins.filter(x=>x!==a)].slice(0,5);persist();$('mint').value='';$('filter').checked=false;refresh()};
+const USD='EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',JUP='https://api.jup.ag/',SIZE='10000000';
+let nextCall=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const waiting=[];
+let timer=null,blockedUntil=0,serial=0;
+function pump(){
+ clearTimeout(timer);
+ if(!waiting.length)return;
+ const now=Date.now(),due=Math.max(nextCall,blockedUntil);
+ if(now<due){timer=setTimeout(pump,due-now);return}
+ const score=v=>v.rank+Math.floor((now-v.time)/12000);
+ waiting.sort((a,b)=>score(b)-score(a)||a.serial-b.serial);
+ nextCall=now+2200;waiting.shift().resolve();
+ if(waiting.length)timer=setTimeout(pump,2200)
+}
+function slot(rank=0){return new Promise(resolve=>{waiting.push({rank,time:Date.now(),serial:serial++,resolve});pump()})}
+function throttle(r){
+ if(r.status!==429)return;
+ const retry=Number(r.headers?.get?.('Retry-After'));
+ blockedUntil=Math.max(blockedUntil,Date.now()+(retry>0?retry:8)*1000)
+}
+const inFlight=new Set();
+function dueGroups(now){
+ const groups=new Map();
+ for(const t of all())if(!t.exit){
+ const k=t.mint+'|'+t.units;
+ if(!groups.has(k))groups.set(k,[]);
+ groups.get(k).push(t)
+ }
+ const urgency=g=>Math.min(...g.map(p=>Math.max(p.retryAt||0,Math.min((p.markTime||p.buyOutTime)+9000,p.buyOutTime+p.sec*1000))));
+ return [...groups].filter(([key,g])=>!inFlight.has(key)&&urgency(g)<=now).sort((a,b)=>urgency(a[1])-urgency(b[1]))
+}
+function monitor(){
+ if(observe||!ready||lab.paused||manualBusy)return;
+ for(const [key,g] of dueGroups(Date.now())){
+ if(inFlight.size>=2)break;
+ inFlight.add(key);
+ sellGroup(g).then(()=>{for(const t of g)t.retryAt=t.pending?Date.now()+15000:0}).catch(e=>error('monitor',e.message)).finally(()=>inFlight.delete(key))
+ }
+}
+function parseQuote(o,a,b,n){
+ if(o.error||o.errorCode||o.inputMint!==a||o.outputMint!==b||String(o.inAmount)!==n||!/^\d+$/.test(o.outAmount)||BigInt(o.outAmount)<=0n||!Array.isArray(o.routePlan)||!o.routePlan.length)throw Error('INVALID_QUOTE');
+ const impact=typeof o.priceImpact==='number'?o.priceImpact:o.priceImpactPct!=null&&String(o.priceImpactPct).trim()?100*Number(o.priceImpactPct):NaN;
+ if(!Number.isFinite(impact))throw Error('NO_IMPACT');
+ return {out:String(o.outAmount),impact}
+}
+function timing(ms){return ms>=5000&&ms<=10000}
+async function delayed(mint,signal){
+ await sleep(Math.max(0,signal+6000-Date.now()));
+ return quote(USD,mint,SIZE,signal)
+}
+function noRoute(o){
+ const pattern=/^(?:NO_ROUTES?_FOUND|NO_ROUTE|COULD_NOT_FIND_ANY_ROUTE|no routes? found(?: for (?:this|the) (?:swap|pair))?|could not find any route|no routes? available)[.!]?$/i;
+ return (o?.outAmount==null||String(o.outAmount)==='0') && [o?.errorCode,o?.code,o?.error,o?.message,o?.errorMessage,o?.error?.code].some(v=>typeof v==='string'&&pattern.test(v.trim()))
+}
+async function quote(a,b,n,signal=0){
+ await slot(signal?3:2);const at=Date.now();if(signal&&!timing(at-signal))return {error:"STALE_SIGNAL",at,received:at};
+ try{
+ const res=await fetch(JUP+'swap/v2/order?'+new URLSearchParams({inputMint:a,outputMint:b,amount:n,slippageBps:100}),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(11000)});
+ throttle(res);if(!res.ok&&![400,422].includes(res.status))throw Error('HTTP '+res.status);
+ const r=await res.json();
+ if(noRoute(r)&&(!r.inputMint||r.inputMint===a)&&(!r.outputMint||r.outputMint===b)&&(r.inAmount==null||String(r.inAmount)===n))return {error:'NO_ROUTE',at,received:Date.now()};
+ if(!res.ok)throw Error('HTTP '+res.status);
+ return {...parseQuote(r,a,b,n),at,received:Date.now()}
+ }catch(e){return {at,received:Date.now(),error:e.message}}
+}
+function liquidation(q){
+ if(q.error&&!(q.error==='NO_ROUTE'&&q.confirmed))return {api:true,usd:null};
+ const fail=q.error|| (Math.abs(q.impact)>15?'IMPACT_GT_15':'');
+ return {fail,usd:fail?0:Number(q.out)/1e6}
+}
+function stats(book,ref){
+ const closed=book.trades.filter(x=>x.exit),a=closed.map(t=>t.net).sort((a,b)=>a-b),n=a.length;
+ const net=a.reduce((s,v)=>s+v,0),open=book.trades.filter(t=>!t.exit);
+ const eq=open.some(t=>t.mark==null||Date.now()-t.markTime>180000)?null:1000+net+open.reduce((s,t)=>s+t.mark-10,0);
+ return {n,net,eq,active:open.length,delta:eq==null||ref==null?null:eq-ref,med:n?(a[n>>1]+a[(n-1)>>1])/2:null,ex:n>=2?net-a[n-1]:null,api:book.trades.filter(t=>t.pending).length,failed:closed.filter(t=>t.reason==='გაუყიდავი').length,wins:a.filter(v=>v>0).length}
+}
+const columns='variant,tp,sl,sec,fillID,origin,decimals,dexBuy,dexBuyTime,buyPx,buyGap,dexSell,dexSellTime,sellPx,sellGap,firstReverse,firstImpact,firstDelayMs,entryCost,slOver,mint,strategy,signal,requested,entry,exit,entryReason,reason,liquidity,exitLiquidity,holders,top10,buyImpact,sellImpact,units,spentUSDC,returnedUSDC,net,pool,mintOff,freezeOff,lockPct,delayMs,error,mark,markTime,exitRequest,buyOutTime,metadataAt,source,pending,legacyError,legacyExit,attempts,lastApi,apiCount,peakUSD,uniqueBuyers,hourChange,prevL,holders15,top15,graduatedAt,tokenCreated,excludedAccounts,altReason,altNet,altTime,longestGapMs,quoteLatencyMs,riskFlag'.split(',');
+function overlaps(trades){const m=new Map;for(const t of trades){if(t.strategy==='Manual')continue;if(!m.has(t.mint))m.set(t.mint,new Set);m.get(t.mint).add(t.strategy)}
+return [...m].filter(x=>x[1].size>1).map(([a,b])=>[a,b.size,[...b].join(' / ')])}
+const iso=t=>new Date(t).toISOString();
+function cell(v){if(v==null)return '';let s=String(v);if(typeof v==='string'&&/^[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+function pack(keys,rows){return '\ufeff'+[keys.join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n')}
+function meta(r,x={},j={}){
+ const lp=x.markets?.find(m=>m.pubkey===r.pair)?.lp,top=x.topHolders||[];
+ const totals=new Map,excluded=new Set([r.pair]);
+ for(const m of x.markets||[])for(const k of ['pubkey','baseVault','quoteVault','marketAuthority','authority','poolAuthority','liquidityVault','tokenVaultA','tokenVaultB'])if(m[k])excluded.add(m[k]);
+ const exchange=/\b(pool|amm|lp|vault|exchange|cex|raydium|meteora|orca|pumpswap|binance|coinbase|okx|bybit|kraken|kucoin|bitget|gate\.io|mexc|htx|bitfinex)\b/i;
+ for(const [a,v] of Object.entries(x.knownAccounts||{}))if(exchange.test([v?.name,v?.type,v?.label].join(' ')))excluded.add(a);
+ for(const t of top)if(excluded.has(t.address)||exchange.test([t.name,t.label,t.type].join(' ')))excluded.add(t.owner);
+
+ for(const t of top)if(t.owner&&!excluded.has(t.owner)&&Number.isFinite(t.pct)&&t.pct>=0)totals.set(t.owner,(totals.get(t.owner)||0)+t.pct);
+ const share=totals.size>=10?[...totals.values()].sort((a,b)=>b-a).slice(0,10).reduce((a,b)=>a+b,0):null;
+ return {excludedAccounts:top.filter(t=>excluded.has(t.owner)).length,decimals:j.decimals??x.token?.decimals??null,mintOff:x.token?x.token.mintAuthority===null:j.audit?.mintAuthorityDisabled===true,freezeOff:x.token?x.token.freezeAuthority===null:j.audit?.freezeAuthorityDisabled===true,lockPct:Number.isFinite(lp?.lpLockedPct)?lp.lpLockedPct:null,top10:share,holders:j.holderCount??x.totalHolders??null,metadataAt:iso(Date.now()),source:x.token?'RugCheck + Jupiter if available':'Jupiter only / missing'}
+}
+function safe(r,m){return r.L>=20000&&m.mintOff&&m.freezeOff&&m.lockPct===100&&m.top10>0&&m.top10<30}
+async function inspect(r,j){
+ let x={};try{const y=await json('https://api.rugcheck.xyz/v1/tokens/'+r.a+'/report');if(y.mint===r.a)x=y}catch(e){countSkip('RugCheck API')}
+ const riskFlag=(x.risks||[]).some(z=>/danger|critical/i.test(z.level))||r.flags?.includes('ლიკვიდობა დაეცა >30%')||x.rugged===true;
+ return {...meta(r,x,j),riskFlag}
+}
+const plans=['Control','Momentum+','Dip+','Buy Pressure+','Graduation','Holder Growth','Safe Filter+','Manual'];
+const reasons=['Base filters','5m +5..25%, 1h positive, 1.3x buys, stable liquidity','2..24h, 1h -40..-15%, 5m ±3%, stable liquidity','5m 30 swaps, 2x buys, +3..30%','pump.fun graduation 10..60m','15m +20% holders, lower top10','LP 100%, top10 <30%, 100 holders, 1h positive','Manual'];
+function validQuote(r){return !!r&&r.L>0&&Number.isFinite(r.px)&&r.px>0}
+function eligible(r){return validQuote(r)&&r.L>=5000&&r.h>=1/12&&r.h<=72&&r.buys>=3&&r.sells>=3&&Number.isFinite(r.c)&&Math.abs(r.c)<80&&r.V>0}
+function match(i,r,m){
+ if(!i)return eligible(r);
+ if(m.riskFlag||!validQuote(r)||!(m.top10>0&&m.top10<=50))return false;
+ const steady=r.prevL>0&&r.L>=r.prevL,c=r.c,h=r.hourChange,g=(Date.now()-Date.parse(m.graduatedAt))/60000;
+ return [false, c>=5&&c<=25&&h>0&&r.buys>=1.3*r.sells&&steady,
+ r.h>=2&&r.h<=24&&h>=-40&&h<=-15&&Number.isFinite(c)&&Math.abs(c)<=3&&r.L>=20000&&steady,
+ r.buys+r.sells>=30&&r.buys>=2*r.sells&&(m.uniqueBuyers==null||m.uniqueBuyers>=15)&&c>=3&&c<=30,
+ m.launchpad==='pump.fun'&&g>=10&&g<=60&&r.L>=15000&&m.mintOff&&m.freezeOff,
+ m.holders15>=50&&m.holders*100>=120*m.holders15&&m.top10<m.top15,
+ safe(r,m)&&h>0&&m.holders>=100][i]
+}
+function candidate(j){
+ if(!j?.symbol||!j.name)return false;
+ const age=Date.now()-Date.parse(j.createdAt),sym=j.symbol.trim(),desc=[sym,j.name,...(j.tags||[])].join(' ');
+ if(!(age>=0&&age<=2592000000)||/x$/i.test(sym)||/^[A-Z]{1,6}on$/.test(sym)||/^cb|usd|^eur|^(dai|frax|usdt|pyusd|spy|qqq|aapl|nvda|tsla|msft|meta|googl|amzn|voo|vti|coin|mstr)(on)?$|^(w|so|ren|t|jup)?(btc|eth|sol|ltc|doge|bnb|xrp|avax|sui|ada)$/i.test(sym)||/wrapped|bridged|stablecoin|xstock|tokenized|equity|stock|etf|ondo finance|treasury|dollar|\brwa\b/i.test(desc))return false;
+ return /pump|bonk|moonshot|bags|believe|boop|letsbonk|launchlab|meteora|meme|moonit/i.test([j.launchpad,...(j.tags||[])].join(' '))||/pump$|bonk$/i.test(j.id)
+}
+const origins=new Map(),catalog=new Map();let refreshed=0;
+function addSource(a,tag){if(valid(a)&&a!==USD){if(!origins.has(a))origins.set(a,new Set);origins.get(a).add(tag)}}
+async function discover(){
+ if(Date.now()-refreshed<180000&&origins.size)return;
+ const prior=[...origins];origins.clear();catalog.clear();
+ async function gecko(){
+ if(Date.now()<(lab.geckoNext||0))return;
+ lab.geckoNext=Date.now()+180000;
+ for(let p=1;p<=4;p++){
+ try{const x=await json('https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page='+p);for(const pool of x.data)addSource(pool.relationships.base_token.data.id.replace(/^solana_/,''),'Gecko')}
+ catch(e){lab.geckoNext=Date.now()+600000;error('Gecko','p'+p+' '+e.message);break}
+ await sleep(1500)
+ }}
+ async function graduates(){
+ for(const route of ['toptraded/1h','toptrending/1h','toptraded/24h','recent']){
+ try{await slot();const list=await json(JUP+'tokens/v2/'+route+'?limit=100');for(const t of list){catalog.set(t.id,t);if(t.launchpad==='pump.fun'&&Date.parse(t.graduatedAt)>0)addSource(t.id,'Pump.fun ✓')}}catch(e){error('Jupiter discovery',e.message)}
+ }}
+ await Promise.all([graduates(),gecko()]);
+ for(const a of catalog.keys())addSource(a,'Jupiter');
+ for(const [a] of prior)if(origins.size<180&&!origins.has(a))addSource(a,'Previous');
+ refreshed=Date.now()
+}
+async function dexRef(a,pair){
+ try{const rows=await json(dex+'tokens/v1/solana/'+a,{cache:'no-store'});const x=rows.find(p=>p.baseToken?.address===a&&p.pairAddress===pair);if(Number(x?.priceUsd)>0)return {px:Number(x.priceUsd),at:iso(Date.now()),L:x.liquidity?.usd}}catch{}
+ return {}
+}
+function rate(units,d,usd){return Number.isInteger(d)&&d>=0&&d<=30&&Number(units)>0?usd*10**d/Number(units):null}
+const diff=(p,ref)=>p>0&&ref>0?(p/ref-1)*100:null;
+const modes=[{id:'A',tp:20,sl:10,sec:180},{id:'B',tp:30,sl:15,sec:600},{id:'C',tp:50,sl:25,sec:1800},{id:'D',tp:15,sl:null,sec:300}];
+const sliceBook=(b,m)=>({trades:b.trades.filter(x=>x.variant===m.id)});
+const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+const pct=v=>Number.isFinite(v)?v.toFixed(3)+'%':'—';
+const uniqueRows=a=>[...new Map(a.map(t=>[t.fillID,t])).values()];
+function costs(a){
+ const entries=uniqueRows(a),sl=a.filter(t=>t.reason==='SL'),real=entries.filter(t=>Number.isFinite(t.entryCost));
+ return {entries:entries.length,valid:real.length,cost:avg(real.map(t=>t.entryCost)),negative:real.filter(t=>t.entryCost>0).length,loss:avg(real.filter(t=>t.entryCost>0).map(t=>t.entryCost)),stops:sl.length,over:avg(sl.map(t=>t.slOver))}
+}
+function compare(){
+ const rows=[];
+ modes.forEach((m,k)=>{
+ const ref=stats(sliceBook(lab.books[0],m)).eq;
+ lab.books.forEach((b,i)=>{
+ if(i===7&&!b.trades.length)return;
+ const part=sliceBook(b,m),v=stats(part,ref),c=costs(part.trades);
+ if(v.eq!=null){b.peaks[k]=Math.max(b.peaks[k],v.eq);b.drops[k]=Math.max(b.drops[k],1-v.eq/b.peaks[k])}
+ rows.push({variant:m.id,strategy:plans[i],...v,...c,...Object.fromEntries(['TP','SL','trailing','timeout'].map(k=>[k,part.trades.filter(t=>t.reason===k).length])),skippedBuyers:i===3&&(!lab.uniqueSeen||part.trades.some(t=>t.uniqueBuyers==null)),ddPct:b.drops[k]*100})
+ })});return rows
+}
+function exitRule(p,q,fail,usd,manual){
+ if(fail)return 'გაუყიდავი';
+ if(manual)return 'Manual';
+ p.peakUSD=Math.max(p.peakUSD||10,usd);
+ if(usd>=10+p.tp/10)return 'TP';
+ if(p.sl!=null&&usd<=10-p.sl/10)return 'SL';
+ if(p.variant!=='D'&&[plans[1],plans[3],plans[5]].includes(p.strategy)&&p.peakUSD>=11&&usd*100<=p.peakUSD*85+1e-9)return 'trailing';
+ return q.received-p.buyOutTime>=p.sec*1000?'timeout':''
+}
+const dbkey='RadarJup.lab33.24h',books=()=>plans.map(()=>({trades:[],seen:{},peaks:[1000,1000,1000,1000],drops:[0,0,0,0]}));
+let lab={books:books(),errors:[],started:iso(Date.now()),paused:false,ticks:0},working=false;
+try{lab=JSON.parse(localStorage.getItem(dbkey))||lab}catch{}
+let end=Date.parse(lab.started)+86400000;
+lab.samples??={};lab.incidents??=0;lab.recovered??=0;lab.unresolved??=0;lab.skips??=0;lab.history=[];
+let storage,observe=true,ready=false,legacyStore,observedEnd=0;
+const legacyKey='RadarJup.lab32.24h';
+function countSkip(k,n=1){lab.rejections??={};lab.rejections[k]=(lab.rejections[k]||0)+n}
+function stressRows(ts){
+ const rows=[];
+ for(const m of modes){
+ let ref=null;
+ for(const name of plans.slice(0,7)){
+ const closed=ts.filter(t=>t.variant===m.id&&t.strategy===name&&t.exit&&Number.isFinite(t.net));
+ const n=closed.length,byMint=new Map(),late=[];
+ for(const t of closed){
+ byMint.set(t.mint,(byMint.get(t.mint)||0)+t.net-.05);
+ if(t.reason==='timeout')late.push(Math.max(0,(Date.parse(t.exit)-t.buyOutTime)/1000-t.sec))
+ }
+ const gross=closed.reduce((v,t)=>v+t.net,0),net=c=>n?gross-n*c:null;
+ const mean=n?net(.05)/n:null;
+ if(name===plans[0])ref=mean;
+ rows.push({strategy:name,variant:m.id,closed:n,mints:byMint.size,avgUSD:n?gross/n:null,net02:net(.02),net05:net(.05),net10:net(.1),withoutBestMint05:byMint.size>1?net(.05)-Math.max(...byMint.values()):null,vsControl05:mean!=null&&ref!=null?mean-ref:null,lateSec:avg(late)})
+ }}
+ return rows
+}
+function pairSL(p,q,fail,usd){
+ if(p.variant!=='D'||p.altReason)return;
+ const why=fail?'გაუყიდავი':usd>=11.5?'TP':usd<=9?'SL':q.received-p.buyOutTime>=300000?'timeout':'';
+ if(why)Object.assign(p,{altReason:why,altNet:usd-10,altTime:iso(q.received)})
+}
+function showStress(){
+ const ts=all().filter(t=>t.strategy!=='Manual'),rows=stressRows(ts),unique=uniqueRows(ts);
+ const open=ts.filter(t=>!t.exit),stale=open.filter(t=>!t.markTime||Date.now()-t.markTime>180000);
+ const robust=rows.filter(r=>r.closed>=30&&r.mints>=20&&r.net10>0&&r.withoutBestMint05>0&&r.vsControl05>0);
+ const cards=[['უნიკალური შესვლა',unique.length],['ტოკენი',new Set(ts.map(t=>t.mint)).size],['დახურული პოზიცია',ts.length-open.length],['უცნობი შეფასება',stale.length],['შემოწმება გაიარა',robust.length+' / 24']];
+ $('cards33').replaceChildren(...cards.map(([k,v])=>{const a=el('article',k);a.append(el('b',v));return a}));
+ $('mode33').textContent=observe?'3.2 • მხოლოდ დაკვირვება':'3.3 • ვირტუალური ტესტი';
+ $('quality').textContent='წინასწარი კრიტერიუმები • ≥30 დახურული, ≥20 ტოკენი, დადებითი შედეგი $0.10 ხარჯით, საუკეთესო ტოკენის გარეშეც მოგება და კონტროლზე უკეთესი საშუალო. '+(robust.map(r=>r.strategy+' '+r.variant).join(', ')||'ჯერ არცერთი.')+' ეს მოგებას არ ადასტურებს.';
+ $('stress').replaceChildren();
+ for(const r of rows){
+ const tr=$('stress').insertRow();
+ Object.values(r).forEach((v,i)=>{const td=tr.insertCell();td.textContent=v==null?'—':i<4?v:i===10?v.toFixed(1)+' წმ':fmt(v);if(i>=4&&i<10&&v!=null)td.className=v>0?'up':v<0?'down':''})
+ }
+ $('paired').textContent=observe?'3.2 შუალედურ ფასებს არ ინახავდა. წყვილები 3.3-ში შეგროვდება.':plans.slice(0,7).map(name=>{
+ const a=ts.filter(t=>t.strategy===name&&t.variant==='D'&&t.exit&&Number.isFinite(t.altNet));
+ return name+' ('+a.length+') Δ SL − ჩვეულებრივი D '+(a.length?fmt(a.reduce((z,t)=>z+t.altNet-t.net,0)):'—')
+ }).join('   •   ');
+ $('rejected').textContent=JSON.stringify(lab.rejections||{},null,2)+'\n'+(lab.errors||[]).slice(-5).map(e=>[e.time,e.mint,e.error].join(' ')).join('\n');
+ $('activate').disabled=!observe||Date.now()<observedEnd||open.length>0;
+ $('note33').textContent=observe?'3.2-ის შენახული შედეგები • 15 წამში ერთხელ • დამატებითი საბაზრო მოთხოვნების გარეშე. ახალი ტესტი ხელმისაწვდომია ძველი პოზიციების დახურვის შემდეგ.':'გასვლები ცალკე მოწმდება. ყველაზე ხანგრძლივი ბოლო შუალედი '+(lab.maxGap||0).toFixed(1)+' წმ. 3.3-ის დამატებითი ფილტრი გამორიცხავს ცნობილ კრიტიკულ რისკებს და ლიკვიდობის 30%-ზე მეტ ვარდნას Control-ის გარდა.'
+}
+
+function save(){if(observe||!ready)return;
+ try{
+ if(!storage){localStorage.setItem(dbkey,JSON.stringify(lab));return}
+ const tx=storage.transaction('snap','readwrite');
+ tx.objectStore('snap').put(lab,dbkey);
+ tx.onabort=()=>{$('warning').textContent='შენახვის შეცდომა • ჩამოტვირთე CSV'}
+ }catch{$('warning').textContent='შენახვის შეცდომა • ჩამოტვირთე CSV'}
+}
+async function startLab(){
+ try{storage=await new Promise((ok,no)=>{const a=indexedDB.open(dbkey,1);a.onupgradeneeded=()=>a.result.createObjectStore('snap');a.onsuccess=()=>ok(a.result);a.onerror=no});
+ const state=await new Promise((ok,no)=>{const a=storage.transaction('snap').objectStore('snap').get(dbkey);a.onsuccess=()=>ok(a.result);a.onerror=no});
+ if(state){lab=state;end=Date.parse(lab.started)+86400000}
+ }catch{$('warning').textContent='შეზღუდული მეხსიერება • შეინახე CSV'}
+ ready=true;draw();render();monitor();refresh()
+}
+function all(){return lab.books.flatMap(b=>b.trades)}
+function watch(){return all().filter(t=>!t.exit).map(t=>t.mint)}
+function error(a,what){if(['Gecko','DEX','dex','metadata','Jupiter discovery'].includes(a))lab.feedErrors=(lab.feedErrors||0)+1;lab.errors.push({time:iso(Date.now()),mint:a,error:what});lab.errors=lab.errors.slice(-500);save()}
+function health(){
+ const ts=all(),loss=ts.filter(t=>t.reason==='გაუყიდავი'),restored=ts.filter(t=>t.legacyExit);
+ const feeds=['Gecko','DEX','dex','metadata','Jupiter discovery'];
+ lab.feedErrors??=lab.errors.filter(e=>feeds.includes(e.mint)).length;
+ const cards=[['წყაროების API შეცდომა',lab.feedErrors],['−100% · უნიკალური შეფასება',new Set(loss.map(t=>t.mint+'|'+t.exit+'|'+t.units)).size],['დადასტურებული −100%',loss.length],['გავლენა >15%',loss.filter(t=>Math.abs(t.sellImpact)>15).length],['მარშრუტის გარეშე',loss.filter(t=>t.error==='NO_ROUTE').length],['API შეცდომა · ღია პოზიციები',ts.filter(t=>t.pending).length],['API შემთხვევა · 3.2 გაყიდვა',lab.incidents],['ცდებით აღდგენილი',lab.recovered],['3 ცდის შემდეგ დარჩენილი შემთხვევები',lab.unresolved]];
+ $('health').replaceChildren(...cards.map(([name,value])=>{const a=el('article',name);a.append(el('b',value));return a}));
+ $('audit32').textContent=['დადასტურებული −100%',...loss.map(t=>[t.exit,t.variant,t.strategy,t.mint,t.error,pct(t.sellImpact)].join(' ')),...lab.history.map((e,i)=>(i+1)+' '+e.time+' '+e.mint+' '+e.error+' • '+ts.filter(t=>t.mint===e.mint&&(t.legacyError||t.error)===e.error&&Math.abs(Date.parse(t.legacyExit||t.exit)-Date.parse(e.time))<2000).length+' პოზიცია'),'ბოლო ჩანაწერები',...lab.errors.filter(e=>!lab.history.some(h=>h.time===e.time&&h.mint===e.mint)).slice(-30).map(e=>[e.time,e.mint,e.error].join(' '))].join('\n')
+}
+function draw(){if(!ready)return;showStress();
+ $('clock').textContent='24 სთ • '+new Date(lab.started).toLocaleString('ka-GE',{timeZone:'Asia/Tbilisi'})+' → '+new Date(end).toLocaleString('ka-GE',{timeZone:'Asia/Tbilisi'})+' თბილისი • '+(Date.now()<end?'დარჩა '+Math.ceil((end-Date.now())/60000)+' წთ':'შესვლები დასრულდა')+' • ხარჯით/უცნობი ფასით გამოტოვებული სიგნალები '+lab.skips;
+
+ health();
+ $('scores').replaceChildren();
+ for(const v of compare()){
+ const tr=$('scores').insertRow();
+ for(const x of [v.variant,v.strategy+(v.skippedBuyers?" †":""),v.active,v.n,[v.TP,v.SL,v.trailing,v.timeout,v.failed].join(" / "),fmt(v.eq),fmt(v.delta),fmt(v.net),fmt(v.med),fmt(v.ex),pct(v.cost),v.stops,v.over==null?'—':v.over.toFixed(3),v.failed,v.api,v.n?(100*v.wins/v.n).toFixed(0)+'%':'—',v.ddPct.toFixed(2)+'%'])tr.insertCell().textContent=x;
+ tr.cells[0].className='up'
+ }
+ const a=all().filter(t=>t.strategy!=='Manual'),c=costs(a);
+ $('costs').textContent='უნიკალური შესვლა '+c.entries+' • საწყისი ხარჯი '+pct(c.cost)+' ('+c.valid+' ფასი) • მინუსით '+c.negative+' • მხოლოდ მინუსების საშუალო '+pct(c.loss);
+ $('sl').textContent=modes.map(m=>{const z=costs(uniqueRows(a.filter(t=>t.variant===m.id&&t.reason==='SL')));return m.id+' • SL '+z.stops+' • გადაცილება '+(z.over==null?'—':z.over.toFixed(3)+' პპ')}).join('    |    ');
+
+
+
+
+
+ const ov=overlaps(all());
+ $('overlap').textContent='რამდენიმე სტრატეგიით ნაყიდი ტოკენები • '+ov.length+' / '+new Set(all().filter(t=>t.strategy!=='Manual').map(t=>t.mint)).size;
+ $('shared').textContent=ov.map(r=>r.join(' · ')).join('\n');
+ $('recent').replaceChildren();
+ for(const t of all().sort((a,b)=>b.entry.localeCompare(a.entry)).slice(0,40)){const tr=$('recent').insertRow();for(const x of [t.variant,t.strategy,t.mint.slice(0,7)+'…',pct(t.buyImpact),pct(t.buyGap),pct(t.sellImpact),pct(t.sellGap),pct(t.entryCost),t.slOver?.toFixed(3)??'—',t.pending?'API შეცდომა':t.reason||'ღია',fmt(t.net??(t.mark==null?null:t.mark-10)),t.error||''])tr.insertCell().textContent=x}
+ $('pause').textContent=lab.paused?'გაგრძელება':'ავტომატური ტესტის შეჩერება';
+ $('issues').textContent='ციკლები '+lab.ticks+' • სიგნალების ციკლები '+(lab.completed||0)+' • ჟურნალის ჩანაწერები '+lab.errors.length+' • '+(lab.errors.at(-1)?.error||'—');
+ save()
+}
+function can(i,r){let b=lab.books[i];return modes.every((m,k)=>{let v=stats(sliceBook(b,m));return v.active<5&&v.eq!=null&&v.eq>=10*(v.active+1)&&b.drops[k]<.05})&&!b.trades.some(t=>!t.exit&&t.mint===r.a)&&(i===7||Date.now()-(b.seen[r.a]||0)>=(i===0?86400000:1800000))}
+function acceptCost(c){return Number.isFinite(c)&&c<=3}
+async function buy(r,ids,m){
+ const signal=Date.now();$('phase').textContent='სიგნალი • '+r.name+' • '+ids.map(i=>plans[i]).join(', ')+' • 6 წმ';
+ const dx=sleep(5800).then(()=>dexRef(r.a,r.pair));const q=await delayed(r.a,signal),ref=await Promise.race([dx,sleep(350).then(()=>({}))]);const px=rate(q.out,m.decimals,10);
+ if((lab.paused&&!ids.includes(7))||q.error){error(r.a,q.error||'PAUSED');return}
+ if(Date.now()>=end)return;
+ const opened=[];for(const i of ids){const b=lab.books[i];for(const mode of modes){
+ opened.push({variant:mode.id,tp:mode.tp,sl:mode.sl,sec:mode.sec,origin:r.origin,fillID:r.a+"_"+signal,dexBuy:ref.px,dexBuyTime:ref.at,buyPx:px,buyGap:diff(px,ref.px),mint:r.a,strategy:plans[i],signal:iso(signal),requested:iso(q.at),entry:iso(q.received),entryReason:reasons[i],liquidity:r.L,pool:r.pair,buyImpact:q.impact,units:q.out,spentUSDC:10,delayMs:q.at-signal,buyOutTime:q.received,...m})}}
+ await sellGroup(opened,false,true);
+ const reject=!acceptCost(opened[0].entryCost);
+ for(const i of ids){
+ const b=lab.books[i];
+ if(i!==0&&i!==7&&reject){lab.skips++;countSkip(opened[0].entryCost==null?'უცნობი ფასი':'ხარჯი >3%');continue}
+ b.seen[r.a]=q.received;b.trades.push(...opened.filter(t=>t.strategy===plans[i]))
+ }
+ draw()
+}
+async function sellGroup(group,manual=false,initial=false){
+ const t=group[0];$('phase').textContent='გაყიდვის შეფასება • '+t.mint.slice(0,8);
+ let q,ref;
+ const errors=[];
+ for(let attempt=1;attempt<=3;attempt++){
+ if(attempt>1){$('phase').textContent='გაყიდვა • ცდა '+attempt+'/3 • '+t.mint.slice(0,8);await sleep(5000+Math.floor(Math.random()*5001))}
+ const dexTask=dexRef(t.mint,t.pool);
+ q=await quote(t.mint,USD,t.units);
+ q.attempts=attempt;
+ if(!q.error){ref=await Promise.race([dexTask,sleep(350).then(()=>({}))]);break}
+ errors.push(q.error);
+ error(t.mint,(q.error==='NO_ROUTE'?'მარშრუტი არ არის':'API შეცდომა')+' • SELL '+attempt+'/3 • '+q.error);
+ }
+ q.confirmed=errors.length===3&&errors.every(e=>e==='NO_ROUTE');
+ const {fail,usd,api}=liquidation(q);
+ if(errors.some(e=>e!=='NO_ROUTE')){
+ lab.incidents++;if(api)lab.unresolved++;else lab.recovered++;
+ }
+ for(const p of group){
+ p.attempts=q.attempts;
+ if(errors.some(e=>e!=='NO_ROUTE')){p.apiCount=(p.apiCount||0)+1;p.lastApi=errors.join(' / ')}
+ p.pending=!!api;p.error=api?'API შეცდომა • '+errors.join(' / '):'';
+ if(api)Object.assign(p,{mark:null,markTime:null,sellImpact:null,sellPx:null,sellGap:null,exitRequest:iso(q.at)})
+ }
+ if(api){draw();return}
+ ref??={};
+ if(fail)error(t.mint,fail);
+ for(const p of group){
+ if(!manual)pairSL(p,q,fail,usd);
+ (p.path??=[]).push([q.received-p.buyOutTime,Math.round(usd*1e6),fail||'']);
+ const gapMs=q.received-(p.markTime||p.buyOutTime);
+ p.longestGapMs=Math.max(p.longestGapMs||0,gapMs);lab.maxGap=Math.max(lab.maxGap||0,gapMs/1000);
+ p.quoteLatencyMs=q.received-q.at;
+ const why=exitRule(p,q,fail,usd,manual),px=q.error?null:rate(p.units,p.decimals,Number(q.out)/1e6);
+ if(initial)Object.assign(p,{firstReverse:q.error?null:Number(q.out)/1e6,firstImpact:q.impact,firstDelayMs:q.at-p.buyOutTime,entryCost:q.error?null:100-Number(q.out)/1e5});
+ Object.assign(p,{dexSell:ref.px,dexSellTime:ref.at,sellPx:px,sellGap:diff(px,ref.px),slOver:why==='SL'?Math.max(0,100-usd*10-p.sl):null});
+ Object.assign(p,{mark:usd,markTime:q.received,sellImpact:q.impact,exitRequest:iso(q.at)});
+ if(why)Object.assign(p,{exit:iso(q.received),reason:why,net:usd-10,returnedUSDC:usd,exitLiquidity:ref.L??data.find(r=>r.pair===p.pool)?.L,error:fail})
+ }
+ draw()
+}
+function pruneSamples(samples,now){
+ for(const [a,history] of Object.entries(samples)){
+ const time=history?.at(-1)?.time;
+ if(!Number.isFinite(time)||now-time>1100000)delete samples[a]
+ }
+}
+async function cycle(){if(observe||!ready)return;
+ if(working||lab.paused||Date.now()>=end&&!watch().length)return;working=true;lab.ticks++;draw();
+ try{
+ if(!last||Date.now()-last>90000)return;
+ if(Date.now()>=end)return;
+ const candidates=data.filter(r=>validQuote(r)&&candidate(catalog.get(r.a)));
+ const active=candidates.filter(r=>eligible(r)||r.L>=15000||r.buys+r.sells>=30||catalog.get(r.a)?.holderCount>=50||r.c>=5&&r.c<=25&&r.hourChange>0||lab.samples[r.a]?.length);
+ if(active.length){const offset=(lab.offset||0)%active.length;active.push(...active.splice(0,offset));lab.offset=offset+5}
+ const info=new Map();
+ for(let i=0;i<active.length;i+=50){
+ try{await slot();for(const t of await json(JUP+'tokens/v2/search?query='+active.slice(i,i+50).map(r=>r.a).join(',')))info.set(t.id,t)}
+ catch(e){error('metadata',e.message)}}
+ pruneSamples(lab.samples,Date.now());
+ let batch=0;
+ for(let n=0;n<active.length;n+=4){
+ if(lab.paused||Date.now()-last>90000||Date.now()>=end)break;
+ const part=active.slice(n,n+4);
+ const details=await Promise.all(part.map(r=>inspect(r,info.get(r.a)||catalog.get(r.a))));
+ for(const [k,r] of part.entries()){
+ const m=details[k],j={...catalog.get(r.a),...info.get(r.a)},now=Date.now();
+ if(!candidate(j))continue;
+ const hist=lab.samples[r.a]??=[];
+ while(hist.length&&now-hist[0].time>990000)hist.shift();
+ const prev=hist.findLast(v=>now-v.time>=900000);
+ Object.assign(m,{prevL:r.prevL,hourChange:r.hourChange,uniqueBuyers:r.uniqueBuyers??j.stats5m?.numUniqueBuyers??null,tokenCreated:j.createdAt,graduatedAt:j.graduatedAt,launchpad:j.launchpad,holders15:prev?.holders,top15:prev?.top10});
+ if(m.uniqueBuyers!=null)lab.uniqueSeen=true;
+ if(m.top10>0&&m.holders>0)hist.push({time:now,holders:m.holders,top10:m.top10});
+ if(m.riskFlag)countSkip('რისკი');
+ else if(!(m.top10>0))countSkip('უცნობი top-10');
+ else if(m.top10>50)countSkip('top-10 >50%');
+ const ids=[0,1,2,3,4,5,6].filter(i=>match(i,r,m)&&can(i,r));
+ if(ids.length&&batch<5&&!lab.paused&&now-last<=90000&&now<end){await buy(r,ids,m);batch++}
+ }
+ await sleep(600)
+ }
+ lab.completed=(lab.completed||0)+1;
+ }catch(e){error('cycle',e.message)}finally{working=false;$('phase').textContent=lab.paused?'შეჩერებულია':'შემდეგი ციკლის მოლოდინი • '+new Date().toLocaleTimeString();draw();render()}
+}
+let manualBusy=false;async function manual(r){if(observe||!ready)return;
+ if(working||busy||inFlight.size)return;
+ const p=lab.books[7].trades.find(t=>!t.exit&&t.mint===r.a);
+ if(!p&&(!can(7,r)||!fresh()))return;
+ working=true;
+ manualBusy=true;try{if(p)await sellGroup(lab.books[7].trades.filter(x=>x.mint===r.a&&!x.exit),true);else await buy(r,[7],await inspect(r))}finally{working=false;manualBusy=false;$('phase').textContent='მზადაა';render();draw()}
+}
+$('pause').onclick=()=>{lab.paused=!lab.paused;draw()};
+function download(keys,rows,name){let link=el('a','');link.href=URL.createObjectURL(new Blob([pack(keys,rows)],{type:'text/csv;charset=utf-8'}));link.download=name+'-'+Date.now()+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)}
+$('log').onclick=()=>download(columns,all(),'trades');
+$('errors').onclick=()=>download(['time','mint','error'],lab.errors,'issues');
+$('shares').onclick=()=>download(['mint','count','strategies'],overlaps(all()).map(([mint,count,strategies])=>({mint,count,strategies})),'overlap');
+$('summary').onclick=()=>download(Object.keys(compare()[0]),compare(),'summary');
+const freshLab=structuredClone(lab);
+$('backup33').onclick=()=>{
+ const link=el('a','');link.href=URL.createObjectURL(new Blob([JSON.stringify(lab)],{type:'application/json'}));link.download='radar-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)
+};
+function lockControls(lock){for(const id of ['pause','go','add','auto'])$(id).disabled=lock}
+function readSnap(db,key){return new Promise((ok,no)=>{const req=db.transaction('snap').objectStore('snap').get(key);req.onsuccess=()=>ok(req.result);req.onerror=no})}
+async function preview(){
+ if(!observe)return;
+ try{
+ if(!legacyStore)legacyStore=await new Promise((ok,no)=>{const req=indexedDB.open(legacyKey);req.onupgradeneeded=()=>req.transaction.abort();req.onerror=no;req.onsuccess=()=>ok(req.result)});
+ const old=await readSnap(legacyStore,legacyKey);
+ if(!old)throw Error('empty');
+ if(!observe)return;
+ lab=old;end=observedEnd=Date.parse(old.started)+86400000;ready=true;draw();
+ $('phase').textContent='დაკვირვება • '+new Date().toLocaleTimeString();
+ $('coverage').textContent='საბაზრო სკანერი მუშაობს 3.2-ის ჩანართში'
+ }catch(e){if(!observedEnd)$('activate').disabled=false;$('note33').textContent='3.2-ის ჩანაწერები ამ მისამართზე ვერ მოიძებნა. შეგიძლიათ დაიწყოთ ცალკე სიმულაცია.'}
+}
+async function activate(){
+ if(!observe||Date.now()<observedEnd||watch().length)return;
+ const run=async lock=>{
+ if(!lock){$('note33').textContent='3.3 უკვე გაშვებულია სხვა ჩანართში';return}
+ observe=false;ready=false;lab=structuredClone(freshLab);lab.started=iso(Date.now());end=Date.now()+86400000;
+ lockControls(false);$('activate').disabled=true;await startLab();
+ setInterval(()=>{if($('auto').checked&&Date.now()<end)refresh()},30000);
+ setInterval(monitor,1000);setInterval(draw,10000);
+ await new Promise(()=>{})
+ };
+ if(navigator.locks)navigator.locks.request(dbkey,{ifAvailable:true},run);else run(true)
+}
+$('report33').onclick=()=>{const rows=stressRows(all());download(Object.keys(rows[0]),rows,'analysis33')};
+$('activate').onclick=activate;lockControls(true);$('activate').disabled=true;preview();setInterval(preview,15000);
+</script></html>
