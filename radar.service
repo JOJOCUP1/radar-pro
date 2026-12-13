@@ -1,0 +1,12 @@
+[Unit]
+Description=Radar PRO paper simulation
+After=network-online.target
+[Service]
+User=radar
+WorkingDirectory=/opt/radar
+ExecStart=/usr/bin/python3 -u /opt/radar/radar.py
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target
